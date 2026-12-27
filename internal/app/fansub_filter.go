@@ -90,7 +90,7 @@ func (ff FansubFilter) FilterByAnime(
 			break
 		}
 		if !fp.IsSupported(fileName) {
-			logger.Log(logger.Hot, "FilterByAnime(): unsupported file [%s]", fileName)
+			logger.Log(logger.Debug, "FilterByAnime(): unsupported file [%s]", fileName)
 			continue
 		}
 		fansub, err := fp.Parse(fileName)
