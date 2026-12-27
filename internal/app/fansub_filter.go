@@ -68,7 +68,7 @@ func (ff FansubFilter) All(stream utils.FilenameIterator) ([]FansubFileInfo, err
 }
 
 // FilterByAnime returns a slice of anime data by how closely a file name
-// can be matched against an anime in the users library.
+// can be matched against the provided animeList.
 //
 // 🔵 Redundant episodic file names are ignored; file names will
 // match in ascending order: '04' matches before '06'
