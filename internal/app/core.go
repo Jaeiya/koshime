@@ -313,22 +313,13 @@ func RemoveFeed(port int, feedName string) error {
 	return nil
 }
 
-func FuzzyFindAnime(anime []kitsu.Anime, search string) (kitsu.Anime, bool) {
-	ff := FansubFilter{}
-	topAnime := kitsu.Anime{}
-	topScore := 0
-
-	for _, a := range anime {
-		s := ff.Score(search, a, WithThreshold(15), WithSynopsis())
-		if s > topScore {
-			topScore = s
-			topAnime = a
-		}
+func FuzzyFindAnime(db *database.Database, query string) (kitsu.Anime, bool) {
+	finder := NewLocalAnimeFinder(1, db)
+	result, _ := finder.Search(query)
+	if len(result.InfoItems) > 0 {
+		return result.InfoItems[0], true
 	}
-	if topScore == 0 {
-		return topAnime, false
-	}
-	return topAnime, true
+	return kitsu.Anime{}, false
 }
 
 func UpdateFeeds(db *database.Database) error {

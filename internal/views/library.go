@@ -747,10 +747,9 @@ Updating the progress of an anime will auto-complete it on the last episode of a
 }
 
 func (m LibraryModel) searchLibrary(search string) tea.Cmd {
-	anime := m.db.Anime()
 	return func() tea.Msg {
 		logger.Log(logger.Debug, "searchLibrary(): attempt to fuzzy-find anime [%s]", search)
-		a, found := app.FuzzyFindAnime(anime, search)
+		a, found := app.FuzzyFindAnime(m.db, search)
 		state := LibNotFound
 		if found {
 			state = LibFound

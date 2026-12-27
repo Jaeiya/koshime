@@ -100,7 +100,7 @@ func (db Database) Exists() bool {
 
 // FindAnime fuzzy-finds an anime by searching all titles & synopsis
 // then returns all possible matches.
-func (db Database) FindAnime(query string) ([]kitsu.Anime, error) {
+func (db Database) FindAnime(query string) []kitsu.Anime {
 	query = strings.ToLower(query)
 
 	var libIndexes []int
@@ -111,7 +111,7 @@ func (db Database) FindAnime(query string) ([]kitsu.Anime, error) {
 	}
 
 	if len(libIndexes) == 0 {
-		return []kitsu.Anime{}, nil
+		return []kitsu.Anime{}
 	}
 
 	anime := make([]kitsu.Anime, len(libIndexes))
@@ -119,7 +119,7 @@ func (db Database) FindAnime(query string) ([]kitsu.Anime, error) {
 		anime[i] = db.data.Library[idx]
 	}
 
-	return anime, nil
+	return anime
 }
 
 func (db Database) FindAnimeByLibId(libID string) (kitsu.Anime, bool) {

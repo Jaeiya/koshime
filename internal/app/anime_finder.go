@@ -90,11 +90,7 @@ func NewLocalAnimeFinder(maxResults int, db *database.Database) LocalAnimeSearch
 }
 
 func (af LocalAnimeSearch) Search(query string) (AnimeFinderResult, error) {
-	anime, err := af.db.FindAnime(query)
-	if err != nil {
-		return AnimeFinderResult{}, err
-	}
-
+	anime := af.db.FindAnime(query)
 	anime = anime[:min(af.maxResults, len(anime))]
 
 	info := make([]kitsu.Anime, len(anime))
